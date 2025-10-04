@@ -1,0 +1,114 @@
+{
+  "Name": "dvdpricecheck",
+  "CreationDate": "2025-10-4",
+  "Commands": [
+    {
+      "Command": "open",
+      "Target": "https://www.ebay.com/sh/research",
+      "Value": "",
+      "Description": "Initialize: Open the page once."
+    },
+    {
+      "Command": "times",
+      "Target": "10",
+      "Value": "",
+      "Description": "Start main loop for 10 scans."
+    },
+    {
+      "Command": "echo",
+      "Target": "State: WAITING FOR INPUT. Scan UPC now...",
+      "Value": "#green",
+      "Description": "Log that the script is waiting."
+    },
+    {
+      "Command": "XClick",
+      "Target": "//div[@class='search-input-panel__input']//input",
+      "Value": "",
+      "Description": "Make the form element active for the scanner."
+    },
+    {
+      "Command": "while",
+      "Target": "true",
+      "Value": "",
+      "Description": "This inner loop polls the input box until it detects a value."
+    },
+    {
+      "Command": "storeValue",
+      "Target": "//div[@class='search-input-panel__input']//input",
+      "Value": "scanValue",
+      "Description": "Get the current text from the input box."
+    },
+    {
+      "Command": "if_v2",
+      "Target": "${scanValue} != \"\"",
+      "Value": "",
+      "Description": "Check if the input box is no longer empty."
+    },
+    {
+      "Command": "break",
+      "Target": "",
+      "Value": "",
+      "Description": "If text is detected, break out of this polling loop."
+    },
+    {
+      "Command": "end",
+      "Target": "",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "pause",
+      "Target": "200",
+      "Value": "",
+      "Description": "Briefly pause before checking again."
+    },
+    {
+      "Command": "end",
+      "Target": "",
+      "Value": "",
+      "Description": "End of the polling loop."
+    },
+    {
+      "Command": "echo",
+      "Target": "State: INPUT DETECTED. Waiting 1 second...",
+      "Value": "#blue",
+      "Description": "Log that a UPC has been found."
+    },
+    {
+      "Command": "pause",
+      "Target": "1000",
+      "Value": "",
+      "Description": "Wait for 1 second for results to load."
+    },
+    {
+      "Command": "executeScript",
+      "Target": "var fp = document.querySelector('.filters-panel'); if (fp) fp.style.display='none'; var cp = document.querySelector('.category-selection-panel'); if (cp) cp.style.display='none';",
+      "Value": "",
+      "Description": "NEW: Hide filter panels to clean up UI."
+    },
+    {
+      "Command": "echo",
+      "Target": "State: CLEARING INPUT...",
+      "Value": "#orange",
+      "Description": "Log that the script is now clearing the form."
+    },
+    {
+      "Command": "XClick",
+      "Target": "//div[@class='search-input-panel__input']//input",
+      "Value": "",
+      "Description": "Click the input box to ensure focus."
+    },
+    {
+      "Command": "XType",
+      "Target": "${KEY_CTRL+KEY_A}${KEY_DEL}",
+      "Value": "",
+      "Description": "Clear the input for the next scan."
+    },
+    {
+      "Command": "end",
+      "Target": "",
+      "Value": "",
+      "Description": "End of main loop. Return to start."
+    }
+  ]
+}
